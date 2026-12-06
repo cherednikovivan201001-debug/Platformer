@@ -4,12 +4,17 @@ using UnityEngine;
 public class PlayerMoveControl : MonoBehaviour
 {
     [SerializeField] private float _walkSpeed = 5f;
+
     [SerializeField] private Rigidbody2D _rb;
+
     [SerializeField] private float jumpForce = 5f;
+
     [SerializeField] private PlayerAnimationController _playerAnimator;
 
     private Vector2 _currentMoveVector;
+
     private float _currentSpeed = 5f;
+
     private bool _isGrounded = false;
 
 

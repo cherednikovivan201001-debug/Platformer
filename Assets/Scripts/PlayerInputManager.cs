@@ -62,6 +62,19 @@ public class PlayersInputMng : MonoBehaviour
         }
     }
 
+    public void OnInteract()
+    {
+        if (cxt.perfomed)
+        {
+            _inet.TriggerInteract();
+        }
+    }
 
-
+    public void OnPause()
+    {
+        if(cxt.perfomed)
+        {
+            _inet.TriggerPause();
+        }
+    }
 }

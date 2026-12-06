@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour
 { 
     private EventBoost _inet;
 
+    private PlayerCameracontroller _playerCameraController;
+
     [SerializeField] private Transform _legs;
 
     [SerializeField] private LayerMask _groundLayer;
@@ -37,19 +39,37 @@ public class PlayerController : MonoBehaviour
         CheckForGround();
     }
 
+    private void Update()
+    {
+        _playerCameraController.GetPlayerPosition(transform.position);
+    }
+
     private void OnEnable()
     {
        _inet = GameManager.Instance.Inet;
        _inet._OnMoveCallBack += OnMovePressed;
        _inet._OnJump += OnJumpPressed;
+       _inet._OnLookCallBack += OnLookPressed;
+       _inet._OnInteract += OnInteractPressed;
+       _inet._OnPause += OnPausePressed;
     }
 
     private void OnDisable()
     {
-        _inet._OnMoveCallBack -= OnMovePressed;
-        _inet._OnJump -= OnJumpPressed;
+        EventBoost._OnMoveCallBack -= OnMovePressed;
+        EventBoost._OnJump -= OnJumpPressed;
+        EventBoost = GameManager.Instance.Inet;
     }
+     public void Initialize(PlayerCameracontroller cameraController, EventBoost eventBoost)
+     {
+        _playerCameraController = cameraController;
 
+        _inet = eventBoost;
+
+        eventBoost._OnMoveCallBack += OnMovePressed;
+
+        eventBoost._OnJump += OnJumpPressed;
+     }
     private void OnMovePressed(Vector2 moveInput)
     {
         _playerMoveController.OnMovePressed(moveInput);
@@ -63,6 +83,16 @@ public class PlayerController : MonoBehaviour
     public void OnJumpPressed()
     {
         _playerMoveController.OnJumpPressed();
+    }
+
+    public void OnInteractPressed()
+    {
+        _playerMoveController.OnInteractPressed();
+    }
+
+    public void OnPausePressed()
+    {
+        _playerMoveController.OnPausePressed();
     }
 
     private void CheckForGround()

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using UnityEngine.EventSystems;
-using Sequence = DG.Tweening.Sequence
+using Sequence = DG.Tweening.Sequence;
 
 public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -16,7 +16,12 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     [SerializeField] private float _scaleDuration = 0.2f;
 
+    [SerializeField] private float _clickDuration = 3f;
+
+
     private EventBoost _eventBoost;
+
+    private Tween _scaleTween;  
 
     private Sequence _clickSequence;
 
@@ -44,13 +49,16 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private void PlayClick()
     {
-        _scaleTween = _buttonRect.DOScale(_scaleFactor, _duration)
-                         .SetEase(Ease.OutQuad)
+        _clickSequence?.Kill();
+        _button.interactable = false;
+
+        _clickSequence = DOTween.Sequence()
                          .SetUpdate(true)
                          .SetLink(gameObject)
-                         .OnStart()(() => { Debug.Log("fixed alll errors}")
-                         .Append(_buttonRect.DDRotate(new UnityEngine.Vector3(0, 0, -360), _clickDuration)
-                         .Append(_buttonRect.DOFlip();
+                         .Append(_buttonRect.DORotate(new UnityEngine.Vector3(0, 0, -360), _clickDuration)
+                         //.OnStart()(() => { Debug.Log("fixed alll errors}")
+                         //.Append(_buttonRect.DOFlip()
+                         .OnComplete((() => {SendPayLoad();}))));
     }
 
     private void SendPayLoad()
@@ -65,5 +73,15 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
                  .SetUpdate(true)
                  .SetLink(gameObject);
                  
+    }
+
+    private void SwapSprite(bool Isclicked)
+    {
+        if (Isclicked)
+        {
+
+        }
+
+        
     }
 }

@@ -17,6 +17,31 @@ public class GameManager : MonoBehaviour
 
     public EventBoost Inet => _inet;
 
+    private void OnDestroy()
+    {
+
+    }
+    public void OnStateRequest()
+    {
+        if (_gameState == newState)
+        {
+            return;
+        }
+        switch(newState)
+        {
+            case GameState.Playing:
+                LoadtoScene(SceneList._playingSceneName);
+                break;
+            case GameState.MainMenu:
+                LoadtoScene(SceneList._mainSceneName);
+                break;
+        }
+
+        _gameState = newState;
+
+        _inet._onGameStateChanged(_gameState);
+    }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -32,7 +57,9 @@ public class GameManager : MonoBehaviour
         _inet._OnButtonClick += OnUiButton;
 
         OnStateRequest(GameState.MainMenu);
-    }   
+    } 
+
+
 
     private void OnUiButton(ButtonType type)
     {
@@ -66,10 +93,7 @@ public class GameManager : MonoBehaviour
 
     private void OnStateRequest(GameState newState)
     {
-        if (_gameState == newState)
-        {
-            return;
-        }
+        if (_gameState == newState) return;
 
         switch (newState)
         {
@@ -78,22 +102,17 @@ public class GameManager : MonoBehaviour
                 break;
 
             case GameState.MainMenu:
-                LoadtoScene(SceneList._mainSceneName);
-                Time.timeScale = 1;
+                LoadtoScene(SceneList._mainSceneName);  
                 break;
 
             case GameState.Paused:
-                if (_gameState == GameState.GameOver || _gameState == GameState.MainMenu)
-                {
-                    Time.timeScale = 0;
-                }
+                if (_gameState == GameState.GameOver || _gameState == GameState.MainMenu) return;
                 break;
-
             case GameState.GameOver:
                 break;
 
         }
-
+        _inet.NotifyGameStateChange(newState);
         _gameState = newState;
     }
 
