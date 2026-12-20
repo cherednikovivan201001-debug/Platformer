@@ -86,6 +86,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void ChangeGameState(float timeScale)
+    {
+        
+    }   
     private void OnDestroy()
     {
 
