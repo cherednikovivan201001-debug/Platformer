@@ -32,7 +32,7 @@ public class UIManager : MonoBehaviour
                 break;
 
 
-            case ButtonType.exit:
+            case ButtonType.Quit:
                 Application.Quit();
                 break;
 
@@ -77,7 +77,7 @@ public class UIManager : MonoBehaviour
                 CurrentState = UIState.gameOver;
                 break;
             case GameState.Quit:
-                CurrentState = UIState.Quit;
+                CurrentState = UIState.quit;
                 break;
             default:
                 break;
@@ -92,5 +92,5 @@ public enum UIState
     playing,
     pause,
     gameOver,
-    Quit
+    quit
 }

@@ -10,7 +10,7 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     [SerializeField] private Button _button;
 
-    [SerializeField] private RectTransform _buttonRect;
+    [SerializeField] private RectTransform _rectTransform;
 
     [SerializeField] private float _scaleFactor = 1.2f;
 
@@ -34,17 +34,21 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     private void OnDisable()
     {
-        
+        _button.onClick.RemoveListener(OnClick);
     }
 
     private void OnClick()
     {
-     _eventBoost.TriggerButtonClick(_buttonType);
+      PlayClick();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {                       
-        //_buttonRect.DOScale(_scaleFactor, _scaleDuration);
+        _scale?.Kill();
+        _scaleTween = _rectTransform.DOScale(_scaleFactor, _scaleDuration)
+                 .SetEase(Ease.OutQuad)
+                 .SetUpdate(true)
+                 .SetLink(gameObject);
     }
 
     private void PlayClick()
@@ -55,20 +59,18 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         _clickSequence = DOTween.Sequence()
                          .SetUpdate(true)
                          .SetLink(gameObject)
-                         .Append(_buttonRect.DORotate(new UnityEngine.Vector3(0, 0, -360), _clickDuration)
-                         //.OnStart()(() => { Debug.Log("fixed alll errors}")
-                         //.Append(_buttonRect.DOFlip()
-                         .OnComplete((() => {SendPayLoad();}))));
+                         .Append(_rectTransform.DOScale(0f, _clickDuration)
+                         .OnComplete((() => { SendClickEvent(); }));
     }
 
-    private void SendPayLoad()
+    private void SendClickEvent()
     {
         _eventBoost.TriggerButtonClick(_buttonType);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        _scaleTween = _buttonRect.DOScale(_scaleFactor, _duration)
+        _scaleTween = _rectTransform.DOScale(_scaleFactor, _clickDuration)
                  .SetEase(Ease.InQuad)
                  .SetUpdate(true)
                  .SetLink(gameObject);
@@ -79,9 +81,12 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         if (Isclicked)
         {
-
+            _image.sprite = _clickSprite;
         }
-
+        else
+        {
+            _image.sprite = _defaultSprite;
+        }
         
     }
 }

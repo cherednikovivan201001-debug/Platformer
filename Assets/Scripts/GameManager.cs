@@ -17,9 +17,13 @@ public class GameManager : MonoBehaviour
 
     public EventBoost Inet => _inet;
 
-    private void OnDestroy()
+    public void EventBoost()
     {
+        _inet = Inet;
 
+        _inet._OnButtonClick += OnUiButton;
+
+        _inet._onGameStateChanged += OnStateRequest;
     }
     public void OnStateRequest()
     {
