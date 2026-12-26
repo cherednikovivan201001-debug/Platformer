@@ -160,9 +160,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 88003091}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 733f64a1989ad5142a6e9c272cc4899a, type: 3}
+  m_Script: {fileID: 11500000, guid: f384a7f1373807c43a66cfa6ac7bde44, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
 --- !u!1 &324666002
 GameObject:
   m_ObjectHideFlags: 0
@@ -476,6 +476,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _inet: {fileID: 324666004}
   _inputmen: {fileID: 88003093}
+  _uiManager: {fileID: 0}
+  _economyManager: {fileID: 0}
+  ItemCatalog: {fileID: 0}
 --- !u!1 &1729455023
 GameObject:
   m_ObjectHideFlags: 0

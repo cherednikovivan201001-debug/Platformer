@@ -1,7 +1,7 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 
-public class PlayerMoveControl : MonoBehaviour
+public class PlayerMoveController : MonoBehaviour
 {
     [SerializeField] private float _walkSpeed = 5f;
 
@@ -32,7 +32,7 @@ public class PlayerMoveControl : MonoBehaviour
     }
     private void LateUpdate()
     {
-        _playerAnimator.UpdateAnimation(_rb.linearVelocity.x, _rb.linearVelocity.y);
+        if (_playerAnimator) _playerAnimator.UpdateAnimation(Mathf.Abs(_rb.linearVelocity.x));
     }
 
     private void Move()
@@ -55,7 +55,7 @@ public class PlayerMoveControl : MonoBehaviour
         _rb.linearVelocity = new Vector2(move.x, _rb.linearVelocity.y);
     }
 
-    public void onJumpPressed()
+    public void OnJumpPressed()
     {
         Debug.Log("Jump pressed");
         if (!_isGrounded)
@@ -73,4 +73,5 @@ public class PlayerMoveControl : MonoBehaviour
 
     private Tween _scaleTween;
 }
+
 

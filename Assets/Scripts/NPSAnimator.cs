@@ -1,4 +1,4 @@
-using NUnit.Framework;
+﻿using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -6,11 +6,11 @@ public class NPSAnimator : MonoBehaviour
 {
     [SerializeField] private Animator _npsanimator;
 
-    [SerializeField] private List<SpriteRender> _npcPart;
+    [SerializeField] private List<SpriteRenderer> _npcPart;
 
-    private const _moveX = "SpeedX";
+    private const string _moveX = "SpeedX";
 
-    private const _moveY = "SpeedY";
+    private const string _moveY = "SpeedY";
 
     private string _State = "State";
 
@@ -35,3 +35,4 @@ public class NPSAnimator : MonoBehaviour
 
     }
 }
+

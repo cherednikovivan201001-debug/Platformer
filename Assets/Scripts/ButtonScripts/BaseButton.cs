@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
+using System.Collections;
 using UnityEngine.EventSystems;
-using Sequence = DG.Tweening.Sequence;
+
 
 public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -12,81 +12,61 @@ public class BaseButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     [SerializeField] private RectTransform _rectTransform;
 
-    [SerializeField] private float _scaleFactor = 1.2f;
+    [SerializeField] private float _scaleFactor = 1.08f;
 
     [SerializeField] private float _scaleDuration = 0.2f;
 
-    [SerializeField] private float _clickDuration = 3f;
+    [SerializeField] private float _clickDuration = 0.1f;
 
 
-    private EventBoost _eventBoost;
+    private Coroutine tween;
+    private Vector3 original;
 
-    private Tween _scaleTween;  
-
-    private Sequence _clickSequence;
+    private void Awake()
+    {
+        if (!_button) _button = GetComponent<Button>();
+        if (!_rectTransform) _rectTransform = (RectTransform)transform;
+        original = _rectTransform.localScale;
+    }
 
     private void OnEnable()
     {
-        _eventBoost = GameManager.Instance.Inet;
-        
         _button.onClick.AddListener(OnClick);
     }
 
     private void OnDisable()
     {
         _button.onClick.RemoveListener(OnClick);
+        if (tween != null) StopCoroutine(tween);
+        _rectTransform.localScale = original;
     }
+
+    private void Animate(float scale, float duration)
+    {
+        if (tween != null) StopCoroutine(tween);
+        tween = StartCoroutine(ScaleTo(original * scale, duration));
+    }
+
+    private IEnumerator ScaleTo(Vector3 target, float duration)
+    {
+        var start = _rectTransform.localScale;
+        for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
+        {
+            _rectTransform.localScale = Vector3.Lerp(start, target, Mathf.SmoothStep(0, 1, t / duration));
+            yield return null;
+        }
+        _rectTransform.localScale = target;
+    }
+
+    public void OnPointerEnter(PointerEventData data) => Animate(_scaleFactor, _scaleDuration);
+    public void OnPointerExit(PointerEventData data) => Animate(1f, _scaleDuration);
 
     private void OnClick()
     {
-      PlayClick();
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {                       
-        _scale?.Kill();
-        _scaleTween = _rectTransform.DOScale(_scaleFactor, _scaleDuration)
-                 .SetEase(Ease.OutQuad)
-                 .SetUpdate(true)
-                 .SetLink(gameObject);
-    }
-
-    private void PlayClick()
-    {
-        _clickSequence?.Kill();
-        _button.interactable = false;
-
-        _clickSequence = DOTween.Sequence()
-                         .SetUpdate(true)
-                         .SetLink(gameObject)
-                         .Append(_rectTransform.DOScale(0f, _clickDuration)
-                         .OnComplete((() => { SendClickEvent(); }));
-    }
-
-    private void SendClickEvent()
-    {
-        _eventBoost.TriggerButtonClick(_buttonType);
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        _scaleTween = _rectTransform.DOScale(_scaleFactor, _clickDuration)
-                 .SetEase(Ease.InQuad)
-                 .SetUpdate(true)
-                 .SetLink(gameObject);
-                 
-    }
-
-    private void SwapSprite(bool Isclicked)
-    {
-        if (Isclicked)
-        {
-            _image.sprite = _clickSprite;
-        }
-        else
-        {
-            _image.sprite = _defaultSprite;
-        }
-        
+        Animate(1f, _clickDuration);
+        if (!GameManager.Instance)
+            new GameObject("GameManager").AddComponent<GameManager>();
+        GameManager.Instance.Inet.TriggerButtonClick(_buttonType);
     }
 }
+

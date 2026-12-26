@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using UnityEngine;
@@ -46,19 +46,22 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
+       if (!GameManager.Instance) new GameObject("GameManager").AddComponent<GameManager>();
        _inet = GameManager.Instance.Inet;
        _inet._OnMoveCallBack += OnMovePressed;
        _inet._OnJump += OnJumpPressed;
        _inet._OnLookCallBack += OnLookPressed;
        _inet._OnInteract += OnInteractPressed;
-       _inet._OnPause += OnPausePressed;
+       
     }
 
     private void OnDisable()
     {
-        EventBoost._OnMoveCallBack -= OnMovePressed;
-        EventBoost._OnJump -= OnJumpPressed;
-        EventBoost = GameManager.Instance.Inet;
+        if (!_inet) return;
+        _inet._OnMoveCallBack -= OnMovePressed;
+        _inet._OnJump -= OnJumpPressed;
+        _inet._OnLookCallBack -= OnLookPressed;
+        _inet._OnInteract -= OnInteractPressed;
     }
      public void Initialize(PlayerCameracontroller cameraController, EventBoost eventBoost)
      {
@@ -66,9 +69,9 @@ public class PlayerController : MonoBehaviour
 
         _inet = eventBoost;
 
-        eventBoost._OnMoveCallBack += OnMovePressed;
+        
 
-        eventBoost._OnJump += OnJumpPressed;
+        
      }
     private void OnMovePressed(Vector2 moveInput)
     {
@@ -87,12 +90,18 @@ public class PlayerController : MonoBehaviour
 
     public void OnInteractPressed()
     {
-        _playerMoveController.OnInteractPressed();
+        foreach (var hit in Physics2D.OverlapCircleAll(transform.position, 1.5f))
+        {
+            var target = hit.GetComponentInParent<BaseInteractable>();
+            if (!target) continue;
+            target.Interact(gameObject);
+            break;
+        }
     }
 
     public void OnPausePressed()
     {
-        _playerMoveController.OnPausePressed();
+        _inet.TriggerPause();
     }
 
     private void CheckForGround()
@@ -117,3 +126,4 @@ public class PlayerController : MonoBehaviour
         _playerMoveController.SetGrounded(_isGrounded);
     }
 }
+

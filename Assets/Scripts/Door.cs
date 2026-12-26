@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -12,19 +12,19 @@ public class Door : BaseInteractable
 
     private Vector3 _defaultRotation;
 
-    private bool _isOpen = false;
+    
 
     protected override void OnInteract(GameObject interactor)
     {
         ToggleDoor();
-        _collider.isTrigger = _isOpen;
+        if (_collider) _collider.isTrigger = _isOpen;
         AnimateDoor();
     }
 
     private void ToggleDoor()   
     {
         _isOpen = !_isOpen;
-        _collider.isTrigger = _isOpen;
+        if (_collider) _collider.isTrigger = _isOpen;
 
     }
 
@@ -40,3 +40,4 @@ public class Door : BaseInteractable
         _openTween = transform.DORotate(new Vector3(0f, targetAngle, 0f), _openSpeed).SetEase(Ease.InOutSine);
     }
 }
+

@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayersInputMng : MonoBehaviour
+public class PlayerInputManager : MonoBehaviour
 {
 
 
@@ -62,17 +62,17 @@ public class PlayersInputMng : MonoBehaviour
         }
     }
 
-    public void OnInteract()
+    public void OnInteract(InputAction.CallbackContext cxt)
     {
-        if (cxt.perfomed)
+        if (cxt.performed)
         {
             _inet.TriggerInteract();
         }
     }
 
-    public void OnPause()
+    public void OnPause(InputAction.CallbackContext cxt)
     {
-        if(cxt.perfomed)
+        if(cxt.performed)
         {
             _inet.TriggerPause();
         }

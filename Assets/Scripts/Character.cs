@@ -1,13 +1,13 @@
-using Unity.VisualScripting;
+﻿using Unity.VisualScripting;
 using UnityEngine;
 
-public class Character : MonoBehaviour
+public abstract class Character : MonoBehaviour
 {
     [SerializeField] protected float _time = 1f;
 
-    [SerializeField] protected NPCAnimator _animator;
+    [SerializeField] protected NPSAnimator _animator;
 
-    [SerializeField] protected CharacterMover _mover;
+    [SerializeField] protected Rigidbody2D _mover;
 
 
     protected Vector3 _MoveDirection;
@@ -19,9 +19,13 @@ public class Character : MonoBehaviour
 
     protected abstract void TickAI(float deltaTime);
 
-    protected abstract TickPhysics(float fixedDeltaTime);
+    protected abstract void TickPhysics(float fixedDeltaTime);
 
-    protected abstract Vector3 GetDirection();
+    protected void Move(Vector2 direction)
+    {
+        if (!_mover) _mover = GetComponent<Rigidbody2D>();
+        if (_mover) _mover.MovePosition(_mover.position + direction * Time.fixedDeltaTime);
+    }
 
     protected virtual void TickAnim()
     {
@@ -55,7 +59,7 @@ public class Character : MonoBehaviour
 
     protected void SetSpeed()
     {
-        _currentSpeed = Stan;
+        _currentSpeed = _MoveDirection.magnitude;
     }
 
     protected void SetMoveDirection(Vector3 vector5)
@@ -70,3 +74,4 @@ public class Character : MonoBehaviour
 
 
 }
+

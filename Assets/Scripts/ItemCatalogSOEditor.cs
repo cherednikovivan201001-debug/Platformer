@@ -1,3 +1,4 @@
+п»ї#if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -56,12 +57,13 @@ public class ItemCatalogSOEditor : Editor
         if (duplicates.Count > 0)
         {
             Debug.LogWarning(
-                $"[ItemCatalogSO] Ключи синхронизированы, но есть проблемы/дубли:\n{string.Join("\n", duplicates)}",
+                $"[ItemCatalogSO] пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ, пїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ/пїЅпїЅпїЅпїЅпїЅ:\n{string.Join("\n", duplicates)}",
                 catalog);
         }
         else
         {
-            Debug.Log($"[ItemCatalogSO] Ключи синхронизированы ({catalog.entries.Count} записей).", catalog);
+            Debug.Log($"[ItemCatalogSO] пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ ({catalog.entries.Count} пїЅпїЅпїЅпїЅпїЅпїЅпїЅ).", catalog);
         }
     }
 }
+#endif

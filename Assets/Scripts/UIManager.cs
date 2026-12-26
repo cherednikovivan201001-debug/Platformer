@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
@@ -10,53 +10,14 @@ public class UIManager : MonoBehaviour
     {
        _inet = inet;
 
-        _inet._OnButtonClick += OnUIButton;
-    }
-
-    private void OnUIButton(ButtonType buttonType)
-    {
-        if(CurrentState == UIState.Quit) return;
-        switch (buttonType)
-        {
-            case ButtonType.Start:
-                break;
-
-
-            case ButtonType.Pause:
-                CurrentState = UIState.pause;
-                break;
-
-
-            case ButtonType.Play:
-                CurrentState = UIState.playing;
-                break;
-
-
-            case ButtonType.Quit:
-                Application.Quit();
-                break;
-
-
-            default:
-                break;
-        }
-
-        CurrentState = CurrentState;
-    }
-
-    private void ChangeState(UIState newState)
-    {
-        if (CurrentState != newState) return;
-        {
-            CurrentState = newState;
-        }   
+        _inet._onGameStateChanged += OnGameStateChanged;
     }
 
     public void OnDestroy()
     {
         if (_inet != null)
         {
-            _inet._OnButtonClick -= OnUIButton;
+            _inet._onGameStateChanged -= OnGameStateChanged;
         }
     }
 
@@ -76,12 +37,13 @@ public class UIManager : MonoBehaviour
             case GameState.GameOver:
                 CurrentState = UIState.gameOver;
                 break;
-            case GameState.Quit:
-                CurrentState = UIState.quit;
+            case GameState.Systems:
+                CurrentState = UIState.Systems;
                 break;
             default:
                 break;
         }
+        _inet?.NotifyUIStateChanged(CurrentState);
     }
 
 }
@@ -92,5 +54,8 @@ public enum UIState
     playing,
     pause,
     gameOver,
-    quit
+    quit,
+    inventory
 }
+
+

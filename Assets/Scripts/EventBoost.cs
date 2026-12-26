@@ -1,4 +1,4 @@
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,6 +22,11 @@ public class EventBoost : MonoBehaviour
     public event Action<GameState> _onGameStateChanged;
 
     public event Action<GameState> _onGameStateRequest;
+
+    public event Action<int> OnCellClick;
+    public event Action<UIState> _OnUIStateChanged;
+    public void CellButtonClick(int index) => OnCellClick?.Invoke(index);
+    public void NotifyUIStateChanged(UIState state) => _OnUIStateChanged?.Invoke(state);
 
     public event Action _OnInteract;
 

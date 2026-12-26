@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GameSceneBootStrap : MonoBehaviour
 {
@@ -9,10 +9,12 @@ public class GameSceneBootStrap : MonoBehaviour
     private EventBoost _eventBoost;
     private void Awake()
     {
-        _eventBoost = new EventBoost();
+        if (!GameManager.Instance) new GameObject("GameManager").AddComponent<GameManager>();
+        _eventBoost = GameManager.Instance.Inet;
 
         _playerCameraController.Initialize(_eventBoost);
        
         _playerController.Initialize(_playerCameraController, _eventBoost);
     }
 }
+

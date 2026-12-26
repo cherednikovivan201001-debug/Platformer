@@ -1,16 +1,7 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Enemy : Character
 {
-    public void Update()
-    {
-        Vector2 direction = new Vector2(-1, 0);
-
-        Move(direction);
-    }
-
-    protected abstract void TickAI(float deltaTime)
-    {
-
-    }
+    protected override void TickAI(float deltaTime) => SetMoveDirection(Vector2.left);
+    protected override void TickPhysics(float fixedDeltaTime) => Move(_MoveDirection);
 }

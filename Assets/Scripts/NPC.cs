@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class NPC : Character
 {
@@ -18,16 +18,17 @@ public class NPC : Character
         {
            //
         }
-            FindInteractable();
+            _currentinteractable = GetComponentInChildren<BaseInteractable>();
     }
 
     protected override void TickPhysics(float fixedDeltaTime)
     {
         if (Timer())
         {
-            Vector2 Move = new Vector2(_MoveDirection.x, _MoveDirection.y);
-            _mover.Move(new Vector2(1, 0));
+            
+            Move(new Vector2(1, 0));
             
         }
     }
 }
+

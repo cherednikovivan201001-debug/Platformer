@@ -1,14 +1,14 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "ItemCatalog", menuName = "ScriptableObjects/ItemCatalog", order = 1)]
 
-public class ItemCatalog : MonoBehaviour
+public class ItemCatalog : ScriptableObject
 {
-    public struct ItemEntry
+    [System.Serializable] public struct ItemEntry
     {
-     public ItemSO Type;
-     public ItemType Item;
+     public ItemType Type;
+     public ItemSO Item;
     }
 
     public List<ItemEntry> entries = new List<ItemEntry>();
@@ -24,9 +24,9 @@ public class ItemCatalog : MonoBehaviour
                 _rountineItems = new Dictionary<ItemType, ItemSO>();
                 foreach (var entry in entries)
                 {
-                    if (entry.Item != null && entry.Type != null)
+                    if (entry.Item != null && entry.Type != ItemType.None)
                     {
-                        _rountineItems[entry.Item] = entry.Type;
+                        _rountineItems[entry.Type] = entry.Item;
                     }
                 }
             }
@@ -39,6 +39,7 @@ public class ItemCatalog : MonoBehaviour
         Weapon,
         Armor,
         Consumable,
-        Miscellaneous
+        Miscellaneous, None = -1
     }
 }
+
